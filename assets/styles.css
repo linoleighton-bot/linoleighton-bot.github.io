@@ -4288,13 +4288,17 @@ body.is-keeping {
 
 /* ------------------------------------------------------------ get the app */
 .page-getapp .getapp { padding: 4rem 0 5rem; }
-.getapp__panel { max-width: 34rem; margin: 0 auto; text-align: center; }
-.getapp__panel h1 { margin: 0 0 0.8rem; }
-.getapp__lead { margin: 0 0 1.8rem; color: var(--ink-soft, #5c5a55); }
-.getapp__stores { display: flex; flex-direction: column; gap: 0.6rem; margin: 0 0 1rem; }
-.getapp__note { margin: 0 0 1.6rem; font-size: 0.9rem; color: var(--ink-soft, #5c5a55); }
-.getapp__alt { margin: 0; font-size: 0.9rem; }
-@media (min-width: 30rem) { .getapp__stores { flex-direction: row; justify-content: center; } }
+/* Scoped to the page: `.getapp__panel` is also the header's "Get the app"
+   dropdown further down this file, and that one is position:absolute.
+   Unscoped, the dropdown's rule won and this page's panel was torn out
+   of the flow and parked over the footer. */
+.page-getapp .getapp__panel { position: static; max-width: 34rem; margin: 0 auto; text-align: center; }
+.page-getapp .getapp__panel h1 { margin: 0 0 0.8rem; }
+.page-getapp .getapp__lead { margin: 0 0 1.8rem; color: var(--ink-soft, #5c5a55); }
+.page-getapp .getapp__stores { display: flex; flex-direction: column; gap: 0.6rem; margin: 0 0 1rem; }
+.page-getapp .getapp__note { margin: 0 0 1.6rem; font-size: 0.9rem; color: var(--ink-soft, #5c5a55); }
+.page-getapp .getapp__alt { margin: 0; font-size: 0.9rem; }
+@media (min-width: 30rem) { .page-getapp .getapp__stores { flex-direction: row; justify-content: center; } }
 
 /* ---------------------------------------------------- sign-in, rebuilt */
 /* One action, a quiet way to switch, and a divider that says which is which. */
@@ -4440,7 +4444,9 @@ body.is-keeping {
 .footer__stores > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* ------------------------------------------- "Get the app" and its two shops */
-.getapp { position: relative; display: inline-flex; }
+/* The header dropdown only. The /get-the-app page uses the same class
+   names for different boxes, so this must not match there. */
+.header-cta .getapp { position: relative; display: inline-flex; }
 
 .getapp__panel {
   position: absolute;
