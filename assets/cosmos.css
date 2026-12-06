@@ -161,7 +161,7 @@ body.page-cosmos .wrap {
 
 body.page-cosmos .section {
   position: relative;
-  padding-block: clamp(62px, 8vw, 104px);
+  padding-block: clamp(54px, 6.2vw, 86px);
 }
 
 /* The alternation. A band is the app's own surface2; tint is one step up. */
@@ -199,7 +199,7 @@ body.page-cosmos .h-hero em {
 body.page-cosmos .h-1 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(30px, 3.9vw, 44px);
+  font-size: clamp(29px, 3.5vw, 41px);
   line-height: 1.08;
   letter-spacing: -0.018em;
 }
@@ -207,7 +207,7 @@ body.page-cosmos .h-1 {
 body.page-cosmos .h-2 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(28px, 3.4vw, 40px);
+  font-size: clamp(27px, 3.1vw, 37px);
   line-height: 1.1;
   letter-spacing: -0.018em;
 }
@@ -248,8 +248,13 @@ body.page-cosmos .fine {
 /* A section's own heading block: eyebrow, title, optional lede. */
 body.page-cosmos .sec-head {
   text-align: center;
-  max-width: 40rem;
+  max-width: 38rem;
   margin-inline: auto;
+}
+
+body.page-cosmos .sec-head .lede {
+  font-size: 17px;
+  margin-top: 14px;
 }
 
 /* --------------------------------------------------------------- header */
@@ -345,6 +350,30 @@ body.page-cosmos .header-cta {
   gap: 10px;
 }
 
+body.page-cosmos .header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -10px rgba(107, 78, 255, 0.9);
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.page-cosmos .header-btn:hover {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(107, 78, 255, 1);
+}
+
 @media (min-width: 940px) {
   body.page-cosmos .site-nav { display: flex; }
 }
@@ -364,7 +393,7 @@ body.page-cosmos .stores--center { justify-content: center; }
 body.page-cosmos .store {
   display: inline-block;
   line-height: 0;
-  border-radius: 10px;
+  border-radius: 9px;
   transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
@@ -373,12 +402,19 @@ body.page-cosmos .store:hover {
   opacity: 0.92;
 }
 
+/*
+ * Both pills the same height.
+ *
+ * Apple's badge is artwork edge to edge (119.66 x 40). Google's shipped
+ * as 646 x 250 with 41px of transparent padding on all four sides, so at
+ * a shared CSS height its visible pill came out a third smaller than
+ * Apple's — which is exactly what it looked like. The asset is now
+ * cropped to its artwork (564 x 168) and both are sized by height.
+ */
 body.page-cosmos .store img {
-  height: 52px;
+  height: 46px;
   width: auto;
 }
-
-body.page-cosmos .header-cta .store img { height: 38px; }
 
 body.page-cosmos .store:focus-visible,
 body.page-cosmos a:focus-visible,
@@ -393,7 +429,7 @@ body.page-cosmos summary:focus-visible {
 
 body.page-cosmos .hero {
   position: relative;
-  padding-block: clamp(34px, 4.5vw, 64px) clamp(44px, 5vw, 72px);
+  padding-block: clamp(28px, 3.4vw, 50px) clamp(42px, 4.6vw, 66px);
   background: none;
   text-align: initial;
   /* styles.css clips the hero to hide the old product's floating art. */
@@ -420,7 +456,40 @@ body.page-cosmos .hero__lede {
 }
 
 body.page-cosmos .hero .stores { margin-top: 30px; }
-body.page-cosmos .hero__fine { margin-top: 16px; }
+
+/* Three checkable facts. They also give the left column enough height to
+   sit level with a 650px phone instead of floating in the middle of it. */
+body.page-cosmos .facts {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  /* Stacked, not wrapped: three of these never fit on one line in a half
+     column, and a 2-then-1 wrap looks like an accident. */
+  display: inline-grid;
+  gap: 10px;
+  justify-items: start;
+  text-align: left;
+}
+
+body.page-cosmos .facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+body.page-cosmos .facts svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 /* A small lilac chip above the headline — the one bit of furniture that
    tells you what kind of app this is before you read a word. */
@@ -451,6 +520,7 @@ body.page-cosmos .pill {
   body.page-cosmos .hero__copy { text-align: left; }
   body.page-cosmos .hero__lede { margin-inline: 0; }
   body.page-cosmos .hero .stores { justify-content: flex-start; }
+  body.page-cosmos .facts { justify-self: start; }
 }
 
 /* ---------------------------------------------------------------- phones */
@@ -460,37 +530,43 @@ body.page-cosmos .pill {
  * bearing: it keeps the glow (a z-index:-1 pseudo-element) above the
  * section's own background instead of behind it.
  */
+/*
+ * A real bezel, not a rounded screenshot.
+ *
+ * These were bare images with a soft violet blur behind them, which is the
+ * single thing that made the page read as a template. A dark frame costs
+ * nothing, says "phone" without a caption, and lets the shadow be tight
+ * and short instead of a cloud.
+ */
 body.page-cosmos .phone {
   position: relative;
-  isolation: isolate;
   margin: 0 auto;
-  width: min(100%, 290px);
+  width: min(100%, 288px);
+  padding: 9px;
+  border-radius: 42px;
+  background: linear-gradient(155deg, #322661 0%, #1a1233 48%, #2a1f52 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    0 1px 2px rgba(27, 20, 48, 0.3),
+    0 18px 30px -18px rgba(40, 24, 92, 0.5),
+    0 42px 70px -36px rgba(40, 24, 92, 0.5);
 }
 
-body.page-cosmos .phone--hero { width: min(100%, 322px); }
+body.page-cosmos .phone--hero { width: min(100%, 304px); }
 
 body.page-cosmos .phone img {
   width: 100%;
   height: auto;
-  border-radius: clamp(24px, 2.6vw, 34px);
-  border: 1px solid rgba(27, 20, 48, 0.08);
-  box-shadow: var(--lift-lg);
-}
-
-body.page-cosmos .phone::before {
-  content: "";
-  position: absolute;
-  inset: -7% -16% -4%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(139, 124, 246, 0.34) 0%, rgba(139, 124, 246, 0) 70%);
+  display: block;
+  border: 0;
+  border-radius: 33px;
 }
 
 /* ------------------------------------------------------------- the steps */
 
 body.page-cosmos .steps {
   list-style: none;
-  margin: clamp(38px, 5vw, 58px) 0 0;
+  margin: clamp(30px, 3.6vw, 44px) 0 0;
   padding: 0;
   display: grid;
   gap: clamp(26px, 3.4vw, 40px);
@@ -501,17 +577,18 @@ body.page-cosmos .steps {
 }
 
 /*
- * No boxes. Three white cards on a white page are three outlines doing
- * nothing; a hairline and a big numeral say "step one of three" on their
- * own and leave the words room to breathe.
+ * Tinted cards. The first pass left these as a hairline and a numeral on
+ * bare white, which read as a wireframe — three columns of grey text
+ * adrift in the section. A tinted fill gives the section something to
+ * stand on without adding a third surface colour.
  */
 body.page-cosmos .step {
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--line-strong);
-  border-radius: 0;
+  background: var(--band);
+  border: 1px solid var(--band-2);
+  border-top: 1px solid var(--band-2);
+  border-radius: var(--radius-lg);
   box-shadow: none;
-  padding: 22px 0 0;
+  padding: 26px 24px 28px;
 }
 
 body.page-cosmos .step:hover {
@@ -521,22 +598,23 @@ body.page-cosmos .step:hover {
 }
 
 body.page-cosmos .step__n {
-  display: block;
   /* The old sheet draws this as a 2.5rem clay-coloured pill. */
-  width: auto;
-  height: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   padding: 0;
-  background: none;
-  border-radius: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
   /* DM Sans, not the serif: Cormorant's "01" reads as "OI" at this size. */
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums lining-nums;
-  color: var(--accent);
-  margin-bottom: 14px;
+  margin-bottom: 17px;
 }
 
 body.page-cosmos .step h3 { margin-bottom: 8px; }
@@ -567,6 +645,12 @@ body.page-cosmos .feat__copy .lede { max-width: 32rem; margin-inline: auto; }
   body.page-cosmos .feat__copy { text-align: left; }
   body.page-cosmos .feat__copy .lede { margin-inline: 0; }
   /* The second row mirrors the first, so the eye zig-zags down the page. */
+  /*
+   * Mirror the tracks, not just the items. `order` alone moved the copy
+   * into the narrow column, so the second row's text measured 467px
+   * against the first row's 556px.
+   */
+  body.page-cosmos .feat--rev { grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); }
   body.page-cosmos .feat--rev .feat__copy { order: 2; }
   body.page-cosmos .feat--rev .feat__art { order: 1; }
 }
@@ -603,16 +687,32 @@ body.page-cosmos .ticks svg {
 
 /* --------------------------------------------------------------- cards */
 
+/*
+ * Full measure, same as the affirmation cards below — pinned to 880px
+ * they sat visibly narrower than the row under them, which read as a
+ * mistake rather than a choice. At that width two stacked cards leave a
+ * hole, so the icon moves beside the words.
+ */
 body.page-cosmos .duo {
   display: grid;
   gap: 18px;
   margin-top: clamp(32px, 4vw, 48px);
-  max-width: 880px;
-  margin-inline: auto;
 }
 
 @media (min-width: 760px) {
   body.page-cosmos .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  body.page-cosmos .duo .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+  }
+
+  body.page-cosmos .duo .tile {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
 }
 
 body.page-cosmos .card {
@@ -620,23 +720,26 @@ body.page-cosmos .card {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--lift);
-  padding: clamp(26px, 3vw, 34px);
+  padding: clamp(30px, 3.4vw, 40px);
 }
 
-body.page-cosmos .card h3 { margin-bottom: 9px; }
+body.page-cosmos .card h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
 
 body.page-cosmos .card p {
   margin: 0;
   color: var(--text-soft);
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.62;
 }
 
 /* A small violet tile with a glyph in it. */
 body.page-cosmos .tile {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
   background: var(--band-2);
@@ -645,8 +748,8 @@ body.page-cosmos .tile {
 }
 
 body.page-cosmos .tile svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   stroke: var(--accent-deep);
   fill: none;
   stroke-width: 1.7;
@@ -779,7 +882,7 @@ body.page-cosmos .closer {
   background: none;
   border: 0;
   box-shadow: none;
-  padding-block: clamp(50px, 6vw, 86px);
+  padding-block: clamp(44px, 5vw, 76px);
 }
 
 body.page-cosmos .closer__inner {
@@ -846,8 +949,19 @@ body.page-cosmos .footer__grid {
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 760px) {
-  body.page-cosmos .footer__grid { grid-template-columns: 1.6fr repeat(2, 1fr); }
+@media (min-width: 620px) {
+  body.page-cosmos .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.page-cosmos .footer__grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 940px) {
+  /* Four children, four columns — Legal was wrapping onto its own row and
+     leaving a hole beside the brand. */
+  body.page-cosmos .footer__grid {
+    grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  body.page-cosmos .footer__grid > :first-child { grid-column: auto; }
 }
 
 body.page-cosmos .site-footer .brand,
@@ -915,13 +1029,11 @@ body.page-cosmos .skip:focus {
 
 @media (max-width: 939px) {
   body.page-cosmos .site-header .wrap { gap: 12px; }
-  body.page-cosmos .header-cta .store img { height: 34px; }
 }
 
-@media (max-width: 620px) {
-  /* Below this the two badges crowd the mark, so the header keeps the logo
-     and the menu, and the badges live in the hero where they are bigger. */
-  body.page-cosmos .header-cta .store { display: none; }
+@media (max-width: 420px) {
+  body.page-cosmos .header-btn { height: 38px; padding: 0 15px; font-size: 14px; }
+  body.page-cosmos .brand span { font-size: 18px; }
 }
 
 body.page-cosmos .nav-toggle {
