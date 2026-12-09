@@ -1001,7 +1001,39 @@ body.page-cosmos .site-footer a {
 body.page-cosmos .site-footer a:hover { color: #fff; }
 
 body.page-cosmos .site-footer hr,
-body.page-cosmos .footer__stores { border-color: rgba(255, 255, 255, 0.16); }
+/* The two official badges, where the drawer and the footer now use them.
+   styles.css sized the hand-drawn pair it used to hold, so both wrappers have
+   to be restated rather than inherited. */
+body.page-cosmos .footer__stores {
+  border-color: rgba(255, 255, 255, 0.16);
+  margin-top: 30px;
+  padding-top: 24px;
+}
+
+body.page-cosmos .footer__stores > p {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.page-cosmos .footer__stores .stores { justify-content: flex-start; }
+
+body.page-cosmos .menu-stores {
+  display: block;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* The drawer is the one place the pair can run out of room, so it wraps to a
+   stacked column rather than shrinking the badges below a thumb's worth. */
+body.page-cosmos .menu-stores .stores {
+  justify-content: center;
+  gap: 10px;
+}
 
 body.page-cosmos .site-footer small,
 body.page-cosmos .site-footer p { color: rgba(255, 255, 255, 0.68); }
