@@ -1116,7 +1116,106 @@ body.page-cosmos .doc code {
   font-size: 0.92em;
 }
 
-body.page-cosmos .doc table { width: 100%; border-collapse: collapse; }
+/* styles.css paints every list marker the old product's clay orange. It is the
+   last of its colours still reaching this theme, and `::marker` takes no
+   inheritance, so it has to be restated rather than left to the text colour. */
+body.page-cosmos li::marker { color: var(--violet); }
+body.page-cosmos .doc__toc li::marker { color: var(--accent); font-weight: 600; }
+
+/* A table is the one block allowed to be wider than the measure. The wrapper
+   scrolls it; the page itself must not, and `overflow-x: clip` on <html> means
+   an unwrapped overflow would simply be cut off and lost. */
+body.page-cosmos .doc__table {
+  overflow-x: auto;
+  margin: 22px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  -webkit-overflow-scrolling: touch;
+}
+
+body.page-cosmos .doc__table:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body.page-cosmos .doc table {
+  width: 100%;
+  min-width: 460px;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+body.page-cosmos .doc thead th {
+  background: var(--band);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+body.page-cosmos .doc tbody tr:last-child td { border-bottom: 0; }
+
+/* Below the point where three columns stop being readable, the table becomes
+   one labelled block per row. Each cell prints its column heading from the
+   data-label the builder wrote, so nothing is scrolled out of reach. */
+@media (max-width: 620px) {
+  body.page-cosmos .doc__table {
+    overflow-x: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  body.page-cosmos .doc table,
+  body.page-cosmos .doc tbody,
+  body.page-cosmos .doc tr,
+  body.page-cosmos .doc td {
+    display: block;
+    min-width: 0;
+    width: auto;
+  }
+
+  body.page-cosmos .doc thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  body.page-cosmos .doc tbody tr {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    padding: 4px 16px 10px;
+    margin-bottom: 12px;
+  }
+
+  body.page-cosmos .doc tbody td {
+    border-bottom: 0;
+    padding: 8px 0 0;
+  }
+
+  body.page-cosmos .doc tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  /* The first cell is the row's subject, so it reads as the block's title. */
+  body.page-cosmos .doc tbody td:first-child {
+    color: var(--text);
+    font-weight: 600;
+  }
+}
 
 body.page-cosmos .doc th,
 body.page-cosmos .doc td {
